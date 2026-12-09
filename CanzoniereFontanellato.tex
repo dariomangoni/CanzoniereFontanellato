@@ -24,6 +24,10 @@
 \versesep=10pt plus 2pt minus 2pt % space between lyrics and choruses
 \baselineadj=-8pt plus 2pt minus 2pt % space between lyric lines
 
+\newenvironment{augieFont}{\centering\ECFAugie\Huge}{\par}
+
+\DeclareTextFontCommand{\textAugie}{\augieFont}
+
 \makeatletter
 \def\@makechapterhead#1{%
   \vspace*{40\p@}%
@@ -75,7 +79,8 @@
 %\showindex[2]{Indice}{indice}
 %\showindex[2]{Indice completo}{indice}
 
-%\title{Canzoniere Fontanellato}
+\title{\textAugie{Canzoniere Fontanellato}}
+\date{}
 \singlespacing
 	
 
@@ -84,6 +89,9 @@
 	\fancyhead[RO,LE]{\thepage}
 	\renewcommand{\headrulewidth}{0pt}
 	\renewcommand{\footrulewidth}{0pt}
+	
+
+\maketitle
 
 \songchapter{Canzoniere Liturgico}
 \begin{songs}{CanzoniereFontanellatoLiturgicoIndex}	
