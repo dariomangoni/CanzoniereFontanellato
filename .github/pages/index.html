@@ -4,15 +4,120 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Canzoniere Fontanellato</title>
+  <meta name="description" content="Canzoniere del gruppo AGESCI Fontanellato 1">
+  <meta property="og:title" content="Canzoniere Fontanellato">
+  <meta property="og:description" content="Canzoniere del gruppo AGESCI Fontanellato 1">
+  <meta name="theme-color" content="#1f5fa8">
   <style>
-    body { font-family: sans-serif; max-width: 40em; margin: 3em auto; padding: 0 1em; line-height: 1.5; }
-    a.download { display: inline-block; padding: .6em 1.2em; background: #2a6ebb; color: #fff; text-decoration: none; border-radius: 4px; }
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1d2733;
+      --muted: #5b6776;
+      --accent: #1f5fa8;
+      --border: #e1e6ec;
+      --code-bg: #eef2f7;
+      --shadow: 0 2px 8px rgba(20, 40, 70, .08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11161c;
+        --card: #1a212a;
+        --text: #e6ebf0;
+        --muted: #9aa7b5;
+        --accent: #5aa2e8;
+        --border: #2a3440;
+        --code-bg: #232c37;
+        --shadow: 0 2px 8px rgba(0, 0, 0, .4);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); }
+    header.hero {
+      background: linear-gradient(135deg, #1f5fa8, #3a8dde);
+      color: #fff;
+      text-align: center;
+      padding: 4rem 1rem 3.5rem;
+    }
+    header.hero h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 6vw, 3rem); }
+    header.hero p { margin: 0 auto 1.8rem; max-width: 34em; opacity: .92; font-size: 1.1rem; }
+    header.hero code { background: rgba(255, 255, 255, .2); }
+    .btn {
+      display: inline-block;
+      padding: .8rem 1.6rem;
+      margin: .25rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
+    .btn-primary { background: #fff; color: #1f5fa8; }
+    .btn-secondary { border: 2px solid rgba(255, 255, 255, .8); color: #fff; }
+    main { max-width: 52rem; margin: -2rem auto 3rem; padding: 0 1rem; }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+    section.card h2 { margin-top: 0; font-size: 1.35rem; }
+    .sections { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); padding: 0; list-style: none; }
+    .sections li {
+      background: var(--code-bg);
+      border-radius: 8px;
+      padding: .8rem 1rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; font-size: .92em; }
+    pre { background: var(--code-bg); border-radius: 8px; padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { background: none; padding: 0; }
+    footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 1rem 2.5rem; }
   </style>
 </head>
 <body>
-  <h1>Canzoniere Fontanellato</h1>
-  <p>Canzoniere del gruppo AGESCI Fontanellato 1, aggiornato automaticamente ad ogni modifica del ramo <code>master</code>.</p>
-  <p><a class="download" href="CanzoniereFontanellato.pdf">Scarica il canzoniere (PDF)</a></p>
-  <p><a href="https://github.com/dariomangoni/CanzoniereFontanellato">Codice sorgente su GitHub</a></p>
+  <header class="hero">
+    <h1>Canzoniere Scout Fontanellato 1</h1>
+    <p>Il gruppo si è fuso con il Parma Nord-Ovest, per cui il nome permane ormai solo su questo canzoniere.</p>
+    <a class="btn btn-primary" href="CanzoniereFontanellato.pdf">Scarica il PDF</a>
+    <a class="btn btn-secondary" href="https://github.com/dariomangoni/CanzoniereFontanellato">Vedi su GitHub</a>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Perché questo canzoniere?</h2>
+      <p>Stanchi di:</p>
+      <ul>
+        <li>canzoni (e relativi accordi) che iniziano in una pagina e finiscono in un'altra?</li>
+        <li>accordi squinternati che non si capisce su che sillaba cadono?</li>
+        <li>accordi che si capisce su che sillaba cadono quando il font è 12pt, ma che fanno quel che vogliono quando li vuoi ridurre a 10pt?</li>
+      </ul>
+      Beh, per tutto questo c'è il fantastico <a href="https://canzoniereonline.it/">Canzoniere Online</a> con il quale vi potete creare il vostro canzoniere personalizzato in pochi click.</p>
+      <p>Ha un casino di canzoni in più, ha i canti liturgici divisi per momenti, ecc...</p>
+      <p>Ma ormai il mio canzoniere me l'ero già fatto e poi preferisco vedere gli accordi che cadono sulle vocali anziché sulla prima lettera della sillaba, per cui tengo ancora in piedi questo sito.</p>
+      <p>E per orgoglio personale ovviamente...</p>
+    </section>
+
+    <section class="card">
+      <h2>Contribuire al canzoniere</h2>
+      <p>Se vuoi contribuire al canzoniere ti invito a consultare la  <a href="https://github.com/dariomangoni/CanzoniereFontanellato">pagina del repository</a> per ulteriori informazioni. Auguri.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    Mantenuto da <a href="https://github.com/dariomangoni">dariomangoni</a> perché nessun altro se lo fila ·
+    <a href="https://github.com/dariomangoni/CanzoniereFontanellato">Codice sorgente su GitHub</a>
+  </footer>
 </body>
 </html>
