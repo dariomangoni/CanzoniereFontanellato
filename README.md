@@ -1,8 +1,8 @@
 
-# Canzoniere Fontanellato [![Build Status](https://travis-ci.com/dariomangoni/CanzoniereFontanellato.svg?branch=master)](https://travis-ci.com/dariomangoni/CanzoniereFontanellato)
+# Canzoniere Fontanellato [![Build and deploy](https://github.com/dariomangoni/CanzoniereFontanellato/actions/workflows/build-and-deploy.yml/badge.svg?branch=master)](https://github.com/dariomangoni/CanzoniereFontanellato/actions/workflows/build-and-deploy.yml)
 
 
-Scarica il nostro canzoniere: [CanzoniereFontanellato](https://github.com/dariomangoni/CanzoniereFontanellato/releases/latest)
+Scarica il nostro canzoniere: [CanzoniereFontanellato](https://dariomangoni.github.io/CanzoniereFontanellato/CanzoniereFontanellato.pdf)
 
 Il repository contiene inoltre i file sorgente per la generazioni del canzoniere del gruppo AGESCI Fontanellato 1 con LaTeX + [songs](http://songs.sourceforge.net/) in locale.  
 
@@ -75,5 +75,5 @@ Per utenti TexLive fare riferimento al sito [https://www.tug.org/fonts/fontinsta
 ## Compilazione
 Nella cartella **tools** il batch file *CompileCanzoniereFontanellato.cmd* riporta tutte le operazioni da eseguirsi per compilare il codice LaTeX con relativo indice. La generazione di quest'ultimo si basa sullo script Lua *songidx.lua* reperibile nel codice sorgente dello stesso pacchetto [songs](http://songs.sourceforge.net/). Per il suo utilizzo è richiesto *texlua*.
 
-## Compilazione automatica con Travis CI
-Il file [CanzoniereFontanellato](https://github.com/dariomangoni/CanzoniereFontanellato/releases/latest) è mantenuto costantemente aggiornato da Travis CI ad ogni push del repository.
+## Compilazione automatica con GitHub Actions
+Il file [CanzoniereFontanellato](https://dariomangoni.github.io/CanzoniereFontanellato/CanzoniereFontanellato.pdf) è mantenuto costantemente aggiornato da GitHub Actions ad ogni push sul ramo master.

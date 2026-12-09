@@ -1,0 +1,84 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pygments
+        run: pip install pygments
+
+      - name: Cache TeX Live
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/texlive
+            ~/.texlive
+          key: texlive-${{ hashFiles('texlive/texlive_install.sh', 'texlive/texlive.profile') }}
+
+      - name: Install TeX Live
+        run: |
+          source ./texlive/texlive_install.sh
+          echo "/tmp/texlive/bin/x86_64-linux" >> "$GITHUB_PATH"
+
+      - name: Install Emerald font
+        run: |
+          mkdir -p /tmp/emerald
+          unzip -u ./resources/emerald.zip -d /tmp/
+          cp -r -f /tmp/emerald/fonts/ /tmp/texlive/texmf-local/
+          cp -r -f /tmp/emerald/tex/ /tmp/texlive/texmf-local/
+          mktexlsr
+          updmap-sys --force --enable Map=emerald.map
+
+      - name: Build PDF
+        run: |
+          texliveonfly -shell-escape ./CanzoniereFontanellato.tex
+          texlua ./tools/songidx.lua CanzoniereFontanellatoLiturgicoIndex.sxd CanzoniereFontanellatoLiturgicoIndex.sbx
+          texlua ./tools/songidx.lua CanzoniereFontanellatoScoutIndex.sxd CanzoniereFontanellatoScoutIndex.sbx
+          texlua ./tools/songidx.lua CanzoniereFontanellatoVarieIndex.sxd CanzoniereFontanellatoVarieIndex.sbx
+          texliveonfly -shell-escape ./CanzoniereFontanellato.tex
+
+      - name: Stage site
+        run: |
+          mkdir -p public
+          cp ./CanzoniereFontanellato.pdf public/
+          cp ./.github/pages/index.html public/
+
+      - name: Upload PDF as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CanzoniereFontanellato
+          path: CanzoniereFontanellato.pdf
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
